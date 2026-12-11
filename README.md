@@ -9,27 +9,30 @@ This framework pairs **Quantum Support Vector Machines (QSVM)** (2-repetition $Z
 ## Repository Structure
 
 ```text
-├── final test credit card/                    # PennyLane 5-run pipeline & metrics (ULB Credit Card)
-│   ├── Pennylane_CC_5Run.ipynb
-│   └── *.csv                                  # 5-run benchmark, SHAP, noise & risk engine outputs
-├── final test vehicle insurance/              # PennyLane 5-run pipeline & metrics (Vehicle Insurance)
-│   ├── Pennylane_Vehicle_5Run.ipynb
-│   └── *.csv
-├── kashish credit card/                       # Qiskit cross-framework pipeline & metrics (Credit Card)
-│   ├── Qiskit_CC_5Run.ipynb
-│   └── *.csv
-├── kashish Vehicle insurance/                 # Qiskit cross-framework pipeline & metrics (Vehicle Insurance)
-│   ├── Qiskit_Vehicle_5Run.ipynb
-│   ├── Qiskit_Vehicle_5Run.html               # Pre-rendered browser report
-│   └── vehicle_qiskit_teammate_comparable_outputs/*.csv
-├── IPD SEM V report.pdf                       # Compiled Semester V technical report
-├── ipd_report.docx                            # Editable Semester V report source
-├── ipd_presentation.pptx                      # Final presentation deck (23 slides)
-├── ipd_presentation_with_MI_scores.pptx       # Presentation deck with Mutual Information visuals
-├── IPD Final Presentation.docx                # Slide outline & speaker notes
-├── IPD_Presentation_Speaking_Script_and_Defense_Guide.md
-├── requirements.txt                           # Pinned Python & quantum library versions
-└── .gitignore                                 # Excludes large raw CSVs and backup files
+├── docs/
+│   ├── Technical_Report_Sem_V.pdf            # Compiled technical report
+│   ├── Technical_Report_Sem_V.docx           # Editable report source
+│   ├── Presentation_Deck.pptx                # Final presentation deck (23 slides)
+│   ├── Presentation_Deck_MI_Analysis.pptx    # Presentation deck with Mutual Information visuals
+│   └── Presentation_Outline.docx             # Slide outline and summary notes
+├── experiments/
+│   ├── pennylane/
+│   │   ├── credit_card/
+│   │   │   ├── pennylane_credit_card_5run.ipynb
+│   │   │   └── *.csv                         # 5-run benchmark, SHAP, noise & risk outputs
+│   │   └── vehicle_insurance/
+│   │       ├── pennylane_vehicle_insurance_5run.ipynb
+│   │       └── *.csv
+│   └── qiskit/
+│       ├── credit_card/
+│       │   ├── qiskit_credit_card_5run.ipynb
+│       │   └── *.csv
+│       └── vehicle_insurance/
+│           ├── qiskit_vehicle_insurance_5run.ipynb
+│           ├── qiskit_vehicle_insurance_5run.html   # Pre-rendered browser report
+│           └── results/*.csv
+├── requirements.txt                          # Pinned Python & quantum library versions
+└── .gitignore                                # Excludes raw datasets, backups & temp files
 ```
 
 ---
@@ -70,15 +73,15 @@ pip install -r requirements.txt
 
 ### 2. Download Raw Datasets (Not Tracked in Git)
 Raw dataset CSVs are excluded from version control due to size (`creditcard.csv` is ~144 MB). Download them from Kaggle and place copies inside the corresponding experiment folders:
-* **Credit Card Fraud Detection (ULB Machine Learning Group):** `creditcard.csv` $\rightarrow$ place in `final test credit card/` and `kashish credit card/`
-* **Vehicle Insurance Claim Fraud (`fraud_oracle.csv`):** $\rightarrow$ place in `final test vehicle insurance/` and `kashish Vehicle insurance/`
+* **Credit Card Fraud Detection (ULB Machine Learning Group):** `creditcard.csv` $\rightarrow$ `experiments/pennylane/credit_card/` and `experiments/qiskit/credit_card/`
+* **Vehicle Insurance Claim Fraud (`fraud_oracle.csv`):** $\rightarrow$ `experiments/pennylane/vehicle_insurance/` and `experiments/qiskit/vehicle_insurance/`
 
 ### 3. Inspect or Run Notebooks
-All `.ipynb` notebooks include pre-executed outputs, plots, and verification checks (`Cell 27` & `Cell 28`). Open them in Jupyter/VS Code, or view `kashish Vehicle insurance/Qiskit_Vehicle_5Run.html` directly in a browser.
+All `.ipynb` notebooks include pre-executed outputs, plots, and verification checks (`Cell 27` & `Cell 28`). Open them in Jupyter or VS Code, or view `experiments/qiskit/vehicle_insurance/qiskit_vehicle_insurance_5run.html` directly in a browser.
 
 ---
 
-## Planned Extensions (Semester VI)
+## Planned Extensions (Phase II)
 - Formal statistical hypothesis testing (Wilcoxon / paired t-test, Friedman test, Levene's test) across seed-wise outputs.
 - Matched external classical baselines (Random Forest, Classical SVM, LightGBM) and VQC class-weighted loss tuning.
 - Trust Score weight tuning, Expected Calibration Error (ECE) analysis, and KernelSHAP perturbation stability ablations.

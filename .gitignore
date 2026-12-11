@@ -1,13 +1,10 @@
 # Raw datasets (excluded due to size and Kaggle licensing; see README.md for download instructions)
-*.csv
-!final test credit card/*.csv
-!final test vehicle insurance/*.csv
-!kashish credit card/*.csv
-!kashish Vehicle insurance/vehicle_qiskit_teammate_comparable_outputs/*.csv
 creditcard.csv
 fraud_oracle.csv
 
-# Backup and duplicate project files
+# Personal defense notes, backups, and duplicate drafts
+IPD_Presentation_Speaking_Script_and_Defense_Guide.md
+IPD_Presentation_Speaking_Script_and_Defense_Guide.txt
 *_backup.docx
 *_backup.ipynb
 ipd_presentation 26.pptx
