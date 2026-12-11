@@ -1,20 +1,15 @@
 # Raw datasets (excluded due to size and Kaggle licensing; see README.md for download instructions)
 creditcard.csv
 fraud_oracle.csv
+datasets/
 
 # Local notes, editable drafts, backups, and duplicate exports
-IPD_Presentation_Speaking_Script_and_Defense_Guide.md
-IPD_Presentation_Speaking_Script_and_Defense_Guide.txt
-Results_Testing_Script_and_Viva_QA.docx
-Literature_Survey_Overview.docx
-docs/Presentation_Outline.docx
+prep_notes/
+archive/
 docs/Technical_Report_Sem_V.docx
-docs/Presentation_Deck_MI_Analysis.pptx
 experiments/qiskit/vehicle_insurance/qiskit_vehicle_insurance_5run.html
 *_backup.docx
 *_backup.ipynb
-ipd_presentation 26.pptx
-Transparency_in_Quantum_Based_Fraud_Detection_Revised.docx
 
 # Office temporary and lock files
 ~$*
