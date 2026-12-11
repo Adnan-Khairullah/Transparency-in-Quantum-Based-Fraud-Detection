@@ -1,0 +1,6 @@
+Risk_Tier,Count_x,Pct_x,Action,Count_y,Pct_y
+Very Low,430,86.0,Approve,430,86.0
+High,46,9.2,Manual Review,46,9.2
+Low,20,4.0,Monitor,20,4.0
+Medium,3,0.6,Verify,3,0.6
+Critical,1,0.2,Block,1,0.2
