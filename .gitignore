@@ -2,9 +2,13 @@
 creditcard.csv
 fraud_oracle.csv
 
-# Personal defense notes, backups, and duplicate drafts
+# Local notes, editable drafts, backups, and duplicate exports
 IPD_Presentation_Speaking_Script_and_Defense_Guide.md
 IPD_Presentation_Speaking_Script_and_Defense_Guide.txt
+docs/Presentation_Outline.docx
+docs/Technical_Report_Sem_V.docx
+docs/Presentation_Deck_MI_Analysis.pptx
+experiments/qiskit/vehicle_insurance/qiskit_vehicle_insurance_5run.html
 *_backup.docx
 *_backup.ipynb
 ipd_presentation 26.pptx

@@ -10,16 +10,13 @@ This framework pairs **Quantum Support Vector Machines (QSVM)** (2-repetition $Z
 
 ```text
 ├── docs/
-│   ├── Technical_Report_Sem_V.pdf            # Compiled technical report
-│   ├── Technical_Report_Sem_V.docx           # Editable report source
-│   ├── Presentation_Deck.pptx                # Final presentation deck (23 slides)
-│   ├── Presentation_Deck_MI_Analysis.pptx    # Presentation deck with Mutual Information visuals
-│   └── Presentation_Outline.docx             # Slide outline and summary notes
+│   ├── Technical_Report_Sem_V.pdf          # Technical report
+│   └── Presentation_Deck.pptx              # Project presentation slides
 ├── experiments/
 │   ├── pennylane/
 │   │   ├── credit_card/
 │   │   │   ├── pennylane_credit_card_5run.ipynb
-│   │   │   └── *.csv                         # 5-run benchmark, SHAP, noise & risk outputs
+│   │   │   └── *.csv                       # 5-run benchmark, trust, SHAP, noise & risk outputs
 │   │   └── vehicle_insurance/
 │   │       ├── pennylane_vehicle_insurance_5run.ipynb
 │   │       └── *.csv
@@ -29,10 +26,9 @@ This framework pairs **Quantum Support Vector Machines (QSVM)** (2-repetition $Z
 │       │   └── *.csv
 │       └── vehicle_insurance/
 │           ├── qiskit_vehicle_insurance_5run.ipynb
-│           ├── qiskit_vehicle_insurance_5run.html   # Pre-rendered browser report
 │           └── results/*.csv
-├── requirements.txt                          # Pinned Python & quantum library versions
-└── .gitignore                                # Excludes raw datasets, backups & temp files
+├── requirements.txt                        # Pinned Python & quantum dependencies
+└── .gitignore
 ```
 
 ---
@@ -40,7 +36,7 @@ This framework pairs **Quantum Support Vector Machines (QSVM)** (2-repetition $Z
 ## Key Architecture & Methodology
 
 1. **Leakage-Safe Preprocessing:** Strict 70% Train / 15% Validation / 15% Test split. All scalers, categorical encoders, and Mutual Information + Quantum Kernel-Target Alignment selectors are fitted strictly on training data, mapping features to $[0, \pi]$ to avoid $2\pi$ Bloch-sphere aliasing.
-2. **Dynamic Qubit Selection:** Automatically evaluates 4-, 6-, and 8-qubit architectures on Validation **PR-AUC** and locks the optimal circuit width (`6Q` on Credit Card, `4Q` on Vehicle Insurance in PennyLane / `6Q` in Qiskit) to avoid kernel concentration and barren plateaus.
+2. **Dynamic Qubit Selection:** Evaluates 4-, 6-, and 8-qubit architectures on Validation **PR-AUC** and locks the optimal circuit width (`6Q` on Credit Card, `4Q` on Vehicle Insurance in PennyLane / `6Q` in Qiskit) to avoid kernel concentration and barren plateaus.
 3. **Dual Quantum Branches:**
    - **QSVM:** $ZZ$-Feature Map with $m = 100$ balanced Nyström landmarks (50 fraud + 50 legitimate) and C-SVC optimization.
    - **VQC:** Parameterized $R_y$ + circular CNOT ansatz trained across 100 Adam epochs with balanced mini-batches (`25 + 25`).
@@ -51,7 +47,7 @@ This framework pairs **Quantum Support Vector Machines (QSVM)** (2-repetition $Z
 
 ## 5-Run Seeded Benchmark Summary (`Mean ± Std`)
 
-All experiments were evaluated across 5 fixed stochastic seeds (`[42, 101, 2024, 77, 999]`):
+Evaluated across 5 fixed stochastic seeds (`[42, 101, 2024, 77, 999]`):
 
 | Dataset | Framework | Winning Width | Best Model | PR-AUC | ROC-AUC | F1-Score | MCC |
 | :--- | :--- | :---: | :--- | :---: | :---: | :---: | :---: |
@@ -71,17 +67,17 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 2. Download Raw Datasets (Not Tracked in Git)
+### 2. Download Raw Datasets
 Raw dataset CSVs are excluded from version control due to size (`creditcard.csv` is ~144 MB). Download them from Kaggle and place copies inside the corresponding experiment folders:
 * **Credit Card Fraud Detection (ULB Machine Learning Group):** `creditcard.csv` $\rightarrow$ `experiments/pennylane/credit_card/` and `experiments/qiskit/credit_card/`
 * **Vehicle Insurance Claim Fraud (`fraud_oracle.csv`):** $\rightarrow$ `experiments/pennylane/vehicle_insurance/` and `experiments/qiskit/vehicle_insurance/`
 
-### 3. Inspect or Run Notebooks
-All `.ipynb` notebooks include pre-executed outputs, plots, and verification checks (`Cell 27` & `Cell 28`). Open them in Jupyter or VS Code, or view `experiments/qiskit/vehicle_insurance/qiskit_vehicle_insurance_5run.html` directly in a browser.
+### 3. Run or Inspect Notebooks
+All `.ipynb` notebooks include pre-executed outputs, plots, and verification checks (`Cell 27` & `Cell 28`). Open them in Jupyter or VS Code to inspect results or re-run experiments.
 
 ---
 
-## Planned Extensions (Phase II)
+## Roadmap
 - Formal statistical hypothesis testing (Wilcoxon / paired t-test, Friedman test, Levene's test) across seed-wise outputs.
 - Matched external classical baselines (Random Forest, Classical SVM, LightGBM) and VQC class-weighted loss tuning.
 - Trust Score weight tuning, Expected Calibration Error (ECE) analysis, and KernelSHAP perturbation stability ablations.
